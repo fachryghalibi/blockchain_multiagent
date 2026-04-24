@@ -1,0 +1,39 @@
+'forge clean' running (wd: /home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T143420Z/before_check/build_workspace)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T143420Z/before_check/build_workspace)
+'forge' returned non-zero exit code 1
+Compiling 4 files with Solc 0.8.24
+stdout: Solc 0.8.24 finished in 3.20ms
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+stderr: 
+stderr: Error: Compiler run failed:
+stderr: Error (2973): Wrong argument count for modifier invocation: 0 arguments given but expected 1.
+stderr:   --> src/Erc20Token.sol:23:19:
+stderr:    |
+stderr: 23 |     constructor() Ownable() ReentrancyGuard() {
+stderr:    |                   ^^^^^^^^^
+Traceback (most recent call last):
+  File "/home/fachry/.local/bin/slither", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/fachry/.local/share/pipx/venvs/slither-analyzer/lib/python3.12/site-packages/slither/__main__.py", line 760, in main
+    main_impl(all_detector_classes=detectors, all_printer_classes=printers)
+  File "/home/fachry/.local/share/pipx/venvs/slither-analyzer/lib/python3.12/site-packages/slither/__main__.py", line 865, in main_impl
+    ) = process_all(filename, args, detector_classes, printer_classes)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fachry/.local/share/pipx/venvs/slither-analyzer/lib/python3.12/site-packages/slither/__main__.py", line 95, in process_all
+    compilations = compile_all(target, **vars(args))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fachry/.local/share/pipx/venvs/slither-analyzer/lib/python3.12/site-packages/crytic_compile/crytic_compile.py", line 722, in compile_all
+    compilations.append(CryticCompile(target, **kwargs))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fachry/.local/share/pipx/venvs/slither-analyzer/lib/python3.12/site-packages/crytic_compile/crytic_compile.py", line 211, in __init__
+    self._compile(**kwargs)
+  File "/home/fachry/.local/share/pipx/venvs/slither-analyzer/lib/python3.12/site-packages/crytic_compile/crytic_compile.py", line 633, in _compile
+    self._platform.compile(self, **kwargs)
+  File "/home/fachry/.local/share/pipx/venvs/slither-analyzer/lib/python3.12/site-packages/crytic_compile/platform/foundry.py", line 102, in compile
+    hardhat_like_parsing(
+  File "/home/fachry/.local/share/pipx/venvs/slither-analyzer/lib/python3.12/site-packages/crytic_compile/platform/hardhat.py", line 52, in hardhat_like_parsing
+    raise InvalidCompilation(txt)
+crytic_compile.platform.exceptions.InvalidCompilation: Compilation failed. Can you run build command?
+/home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T143420Z/before_check/build_workspace/out/build-info is not a directory.

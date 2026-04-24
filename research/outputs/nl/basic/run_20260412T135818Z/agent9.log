@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "mode": "llm_execute_v1_partial",
+  "targets": [
+    "low-level-calls",
+    "missing-zero-check",
+    "timestamp",
+    "naming-convention"
+  ],
+  "remaining_target_issues": [
+    "low-level-calls still present"
+  ],
+  "last_error": null
+}

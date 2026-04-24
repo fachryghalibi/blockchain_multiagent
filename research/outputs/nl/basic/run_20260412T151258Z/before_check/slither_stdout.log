@@ -1,0 +1,86 @@
+'forge clean' running (wd: /home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T151258Z/before_check/build_workspace)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T151258Z/before_check/build_workspace)
+
+Detector: reentrancy-eth
+Reentrancy in Subscription.renew() (src/Subscription.sol#124-147):
+	External calls:
+	- (sentOwner,None) = owner().call{value: msg.value}() (src/Subscription.sol#136)
+	State variables written after the call(s):
+	- sub.expiry = block.timestamp + pkg.duration (src/Subscription.sol#141)
+	Subscription.subscriptions (src/Subscription.sol#28) can be used in cross function reentrancies:
+	- Subscription.cancelSubscription() (src/Subscription.sol#150-155)
+	- Subscription.getSubscription(address) (src/Subscription.sol#163-165)
+	- Subscription.subscriptions (src/Subscription.sol#28)
+	- sub.expiry += pkg.duration (src/Subscription.sol#143)
+	Subscription.subscriptions (src/Subscription.sol#28) can be used in cross function reentrancies:
+	- Subscription.cancelSubscription() (src/Subscription.sol#150-155)
+	- Subscription.getSubscription(address) (src/Subscription.sol#163-165)
+	- Subscription.subscriptions (src/Subscription.sol#28)
+Reentrancy in Subscription.subscribe(uint256) (src/Subscription.sol#94-122):
+	External calls:
+	- (sentOwner,None) = owner().call{value: msg.value}() (src/Subscription.sol#113)
+	State variables written after the call(s):
+	- sub.packageId = packageId (src/Subscription.sol#117)
+	Subscription.subscriptions (src/Subscription.sol#28) can be used in cross function reentrancies:
+	- Subscription.cancelSubscription() (src/Subscription.sol#150-155)
+	- Subscription.getSubscription(address) (src/Subscription.sol#163-165)
+	- Subscription.subscriptions (src/Subscription.sol#28)
+	- sub.expiry = block.timestamp + pkg.duration (src/Subscription.sol#118)
+	Subscription.subscriptions (src/Subscription.sol#28) can be used in cross function reentrancies:
+	- Subscription.cancelSubscription() (src/Subscription.sol#150-155)
+	- Subscription.getSubscription(address) (src/Subscription.sol#163-165)
+	- Subscription.subscriptions (src/Subscription.sol#28)
+	- sub.status = Status.Active (src/Subscription.sol#119)
+	Subscription.subscriptions (src/Subscription.sol#28) can be used in cross function reentrancies:
+	- Subscription.cancelSubscription() (src/Subscription.sol#150-155)
+	- Subscription.getSubscription(address) (src/Subscription.sol#163-165)
+	- Subscription.subscriptions (src/Subscription.sol#28)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+
+Detector: incorrect-equality
+Subscription.onlySubscriber() (src/Subscription.sol#48-51) uses a dangerous strict equality:
+	- require(bool,string)(subscriptions[msg.sender].status == Status.Active || subscriptions[msg.sender].status == Status.Inactive || subscriptions[msg.sender].status == Status.Expired,Not a subscriber) (src/Subscription.sol#49)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: timestamp
+Subscription.subscribe(uint256) (src/Subscription.sol#94-122) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(sub.status != Status.Active,Already active subscription) (src/Subscription.sol#100)
+Subscription.renew() (src/Subscription.sol#124-147) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(sub.status == Status.Active,No active subscription) (src/Subscription.sol#126)
+	- block.timestamp > sub.expiry (src/Subscription.sol#140)
+Subscription.cancelSubscription() (src/Subscription.sol#150-155) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(sub.status == Status.Active,No active subscription) (src/Subscription.sol#152)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: pragma
+2 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/access/Ownable.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Context.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)
+	- Version constraint ^0.8.24 is used by:
+		-^0.8.24 (src/Subscription.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Context.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in Subscription.subscribe(uint256) (src/Subscription.sol#94-122):
+	- (sentOwner,None) = owner().call{value: msg.value}() (src/Subscription.sol#113)
+Low level call in Subscription.renew() (src/Subscription.sol#124-147):
+	- (sentOwner,None) = owner().call{value: msg.value}() (src/Subscription.sol#136)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+. analyzed (4 contracts with 101 detectors), 10 result(s) found

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "mode": "llm_repair_v2",
+  "targets": [
+    "low-level-calls",
+    "naming-convention",
+    "timestamp",
+    "missing-zero-check"
+  ]
+}

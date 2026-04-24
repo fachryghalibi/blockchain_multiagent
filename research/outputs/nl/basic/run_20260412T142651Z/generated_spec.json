@@ -1,0 +1,80 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "Escrow",
+    "kind": "escrow",
+    "asset": "ETH"
+  },
+  "roles": [
+    "buyer",
+    "seller"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "name": "seller",
+        "type": "address"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      },
+      {
+        "name": "status",
+        "type": "Status"
+      },
+      {
+        "name": "balance",
+        "type": "uint256"
+      }
+    ],
+    "enums": [
+      {
+        "name": "Status",
+        "values": [
+          "PendingDeposit",
+          "Deposited",
+          "Released",
+          "Refunded"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "deposit",
+      "access": "buyer",
+      "payable": true,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "release",
+      "access": "buyer",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "refund",
+      "access": "buyer",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "deposit must be done before deadline",
+    "release can only be done after deposit",
+    "refund can only be done after deadline if not released",
+    "status changes must emit event"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

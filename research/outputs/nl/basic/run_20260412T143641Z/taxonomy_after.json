@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "failure_classes": [
+    "Security Failure"
+  ],
+  "details": {
+    "slither_checks": [
+      "erc20-interface"
+    ],
+    "slither_filtered": 1
+  },
+  "accepted_with_guards": []
+}

@@ -1,0 +1,37 @@
+{
+  "spec_version": "0.1",
+  "purpose": "Technical generation and verification constraints for Solidity smart contracts generated from SC-Spec DSL.",
+  "solidity": {
+    "license": "MIT",
+    "pragma": "^0.8.24",
+    "contract_name_must_match_expected": true
+  },
+  "constructor": {
+    "zero_params_required": true
+  },
+  "imports": {
+    "named_import_only": true,
+    "allow_relative_imports": false
+  },
+  "openzeppelin": {
+    "ownable_init_required_if_used": "Ownable(msg.sender)"
+  },
+  "structure": {
+    "forbid_long_tuple_returns": true,
+    "max_return_items": 5,
+    "prefer_struct_return_for_large_views": true
+  },
+  "security": {
+    "events_required_for_state_changes": true,
+    "reentrancy_guard_recommended_for_eth_transfer": true
+  },
+  "warnings": {
+    "warn_if_no_events_found": true,
+    "warn_if_eth_transfer_without_reentrancy_guard": true
+  },
+  "compatibility": {
+    "foundry_required": true,
+    "solidity_verifier_version": "0.1",
+    "json_validator_version": "0.1"
+  }
+}

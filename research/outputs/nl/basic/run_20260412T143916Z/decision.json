@@ -1,0 +1,52 @@
+{
+  "status": "FAIL",
+  "strategy": "patch_security",
+  "priority": "high",
+  "repair_mode": "strict_guided_patch",
+  "targets": [
+    {
+      "type": "missing-zero-check",
+      "severity": "high",
+      "repair_strategy": "Add explicit zero-address validation before critical address assignment or ETH transfer operations.",
+      "exact_patch_goal": "Insert require statements to ensure addresses used for buyer, seller, or transfer recipients are not zero addresses (require(addr != address(0), \"Zero address not allowed\")).",
+      "location_hint": [
+        "participant setup",
+        "release",
+        "refund"
+      ],
+      "must_change": true,
+      "accept_if_unavoidable": false,
+      "forbidden_patterns": [],
+      "preferred_patterns": [
+        "!= address(0)",
+        "Zero address not allowed"
+      ],
+      "reason": "Missing zero checks can cause invalid recipients or unsafe state updates."
+    }
+  ],
+  "global_constraints": [
+    "Preserve contract name, public interface, and state variables unless absolutely necessary",
+    "Maintain Foundry and OpenZeppelin compatibility",
+    "Do not introduce relative imports",
+    "Do not remove required escrow functions",
+    "Use minimal safe changes; avoid full rewrite",
+    "Keep the contract compilable"
+  ],
+  "instructions": [
+    "Identify all functions or code areas where addresses are assigned or used for ETH transfers, such as participant setup, release, and refund functions.",
+    "Add require statements to check that these addresses are not zero addresses before proceeding.",
+    "Ensure the require message is clear, e.g., 'Zero address not allowed'.",
+    "Do not alter the contract's public interface or state variables unless absolutely necessary.",
+    "Retain compatibility with Foundry and OpenZeppelin standards.",
+    "Avoid introducing any relative imports or removing escrow-related functions.",
+    "Compile and test the contract to confirm no regressions."
+  ],
+  "expected_outcome": [
+    "All critical address assignments and ETH transfer recipients are validated against zero address.",
+    "The contract rejects zero address inputs, preventing invalid state or unsafe transfers.",
+    "No changes to public interface or state variables.",
+    "Contract remains compatible with Foundry and OpenZeppelin.",
+    "No new Slither findings for missing zero checks."
+  ],
+  "reason": "The only critical security finding is missing zero-address checks which must be fixed to prevent invalid recipients and unsafe state updates. Other findings are either filtered or accepted. Minimal targeted patching preserves contract integrity and compatibility."
+}

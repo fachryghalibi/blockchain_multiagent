@@ -1,0 +1,63 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "Vesting",
+    "kind": "ETH",
+    "asset": "ETH"
+  },
+  "roles": [
+    "owner",
+    "beneficiary"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "beneficiaries",
+        "type": "mapping(address => BeneficiaryInfo)"
+      }
+    ],
+    "enums": [
+      {
+        "name": "Status",
+        "values": [
+          "Active",
+          "Claimed",
+          "Cancelled"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "registerBeneficiary",
+      "access": "owner",
+      "payable": true,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "claim",
+      "access": "beneficiary",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "cancel",
+      "access": "owner",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "Only owner can register and cancel vesting",
+    "Beneficiary can only claim after vesting period ends or partial vested if cancelled",
+    "Status changes must emit events",
+    "Claim and cancel functions must be reentrancy safe"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

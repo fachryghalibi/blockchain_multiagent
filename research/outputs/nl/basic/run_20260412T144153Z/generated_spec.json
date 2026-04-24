@@ -1,0 +1,86 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "Voting",
+    "kind": "eth",
+    "asset": "ETH"
+  },
+  "roles": [
+    "admin",
+    "voter"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "proposals",
+        "type": "mapping(uint => Proposal)"
+      },
+      {
+        "name": "proposalCount",
+        "type": "uint"
+      },
+      {
+        "name": "voters",
+        "type": "mapping(address => bool)"
+      }
+    ],
+    "enums": [
+      {
+        "name": "Status",
+        "values": [
+          "Created",
+          "Active",
+          "Closed",
+          "Executed"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "createProposal",
+      "access": "admin",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "openVoting",
+      "access": "admin",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "closeVoting",
+      "access": "admin",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "vote",
+      "access": "voter",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "executeProposal",
+      "access": "admin",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "Each voter can vote only once per proposal",
+    "Proposal status transitions follow Created -> Active -> Closed -> Executed",
+    "Votes can only be cast when proposal status is Active",
+    "executeProposal can only be called if yes votes are more than no votes and status is Closed"
+  ],
+  "security": {
+    "reentrancy_required": false,
+    "events_required_for_state_change": true
+  }
+}

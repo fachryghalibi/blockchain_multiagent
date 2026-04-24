@@ -1,0 +1,32 @@
+{
+  "status": "FAIL",
+  "errors": [
+    {
+      "code": "E_FUNCTION_ACCESS_INVALID",
+      "path": "$.functions[0].access",
+      "message": "access must be public/owner/or role",
+      "details": {
+        "given": "external",
+        "allowed_roles": [
+          "User"
+        ]
+      }
+    },
+    {
+      "code": "E_FUNCTION_ACCESS_INVALID",
+      "path": "$.functions[1].access",
+      "message": "access must be public/owner/or role",
+      "details": {
+        "given": "external",
+        "allowed_roles": [
+          "User"
+        ]
+      }
+    }
+  ],
+  "warnings": [],
+  "summary": {
+    "error_count": 2,
+    "warning_count": 0
+  }
+}

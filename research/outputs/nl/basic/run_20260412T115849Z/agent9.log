@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "mode": "llm_planner_controlled_executor",
+  "targets": [
+    "low-level-calls",
+    "missing-zero-check",
+    "timestamp",
+    "naming-convention"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "Escrow",
+    "kind": "escrow",
+    "asset": "ETH"
+  },
+  "roles": [
+    "buyer",
+    "seller"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "name": "seller",
+        "type": "address"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      },
+      {
+        "name": "status",
+        "type": "EscrowStatus"
+      },
+      {
+        "name": "balance",
+        "type": "uint256"
+      }
+    ],
+    "enums": [
+      {
+        "name": "EscrowStatus",
+        "values": [
+          "Initialized",
+          "Deposited",
+          "Released",
+          "Refunded"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "setup",
+      "access": "public",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "deposit",
+      "access": "buyer",
+      "payable": true,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "release",
+      "access": "buyer",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "refund",
+      "access": "buyer",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "status can only transition from Initialized to Deposited to Released or Refunded",
+    "only buyer can call deposit, release, and refund",
+    "deposit can only be done before deadline and when status is Initialized",
+    "release can only be done when status is Deposited",
+    "refund can only be done when status is Deposited and before release",
+    "balance must reflect deposited amount minus released or refunded amount"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

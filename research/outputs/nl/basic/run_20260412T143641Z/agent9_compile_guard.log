@@ -1,0 +1,230 @@
+=== TEMPLATE CHECK ===
+Compiling 4 files with Solc 0.8.24
+Solc 0.8.24 finished in 64.81ms
+Compiler run successful!
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Erc20Token.sol:28:5
+   |
+28 | /     modifier onlyMinter() {
+29 | |         require(minters[msg.sender], "Caller is not a minter");
+30 | |         _;
+31 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+28 ~     modifier onlyMinter() {
+29 +         _onlyMinter();
+30 +         _;
+31 +     }
+32 + 
+33 +     function _onlyMinter() internal {
+34 +         require(minters[msg.sender], "Caller is not a minter");
+35 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Erc20Token.sol:33:5
+   |
+33 | /     modifier onlyHolder(address account) {
+34 | |         require(balances[account] > 0, "Caller is not a token holder");
+35 | |         _;
+36 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+33 ~     modifier onlyHolder(address account) {
+34 +         _onlyHolder(account);
+35 +         _;
+36 +     }
+37 + 
+38 +     function _onlyHolder(address account) internal {
+39 +         require(balances[account] > 0, "Caller is not a token holder");
+40 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Erc20Token.sol:38:5
+   |
+38 | /     modifier whenActive() {
+39 | |         require(status == Status.Active, "Contract is not active");
+40 | |         _;
+41 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+38 ~     modifier whenActive() {
+39 +         _whenActive();
+40 +         _;
+41 +     }
+42 + 
+43 +     function _whenActive() internal {
+44 +         require(status == Status.Active, "Contract is not active");
+45 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+
+
+=== TEMPLATE VERIFICATION ===
+OK
+
+=== EXECUTED CHECK 1 ===
+Compiling 4 files with Solc 0.8.24
+Solc 0.8.24 finished in 64.75ms
+Compiler run successful!
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Erc20Token.sol:28:5
+   |
+28 | /     modifier onlyMinter() {
+29 | |         require(minters[msg.sender], "Caller is not a minter");
+30 | |         _;
+31 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+28 ~     modifier onlyMinter() {
+29 +         _onlyMinter();
+30 +         _;
+31 +     }
+32 + 
+33 +     function _onlyMinter() internal {
+34 +         require(minters[msg.sender], "Caller is not a minter");
+35 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Erc20Token.sol:33:5
+   |
+33 | /     modifier onlyHolder(address account) {
+34 | |         require(balances[account] > 0, "Caller is not a token holder");
+35 | |         _;
+36 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+33 ~     modifier onlyHolder(address account) {
+34 +         _onlyHolder(account);
+35 +         _;
+36 +     }
+37 + 
+38 +     function _onlyHolder(address account) internal {
+39 +         require(balances[account] > 0, "Caller is not a token holder");
+40 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Erc20Token.sol:38:5
+   |
+38 | /     modifier whenActive() {
+39 | |         require(status == Status.Active, "Contract is not active");
+40 | |         _;
+41 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+38 ~     modifier whenActive() {
+39 +         _whenActive();
+40 +         _;
+41 +     }
+42 + 
+43 +     function _whenActive() internal {
+44 +         require(status == Status.Active, "Contract is not active");
+45 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+
+
+=== EXECUTED VERIFICATION 1 ===
+OK
+
+=== FINAL CHECK ===
+Compiling 4 files with Solc 0.8.24
+Solc 0.8.24 finished in 66.08ms
+Compiler run successful!
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Erc20Token.sol:28:5
+   |
+28 | /     modifier onlyMinter() {
+29 | |         require(minters[msg.sender], "Caller is not a minter");
+30 | |         _;
+31 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+28 ~     modifier onlyMinter() {
+29 +         _onlyMinter();
+30 +         _;
+31 +     }
+32 + 
+33 +     function _onlyMinter() internal {
+34 +         require(minters[msg.sender], "Caller is not a minter");
+35 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Erc20Token.sol:33:5
+   |
+33 | /     modifier onlyHolder(address account) {
+34 | |         require(balances[account] > 0, "Caller is not a token holder");
+35 | |         _;
+36 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+33 ~     modifier onlyHolder(address account) {
+34 +         _onlyHolder(account);
+35 +         _;
+36 +     }
+37 + 
+38 +     function _onlyHolder(address account) internal {
+39 +         require(balances[account] > 0, "Caller is not a token holder");
+40 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Erc20Token.sol:38:5
+   |
+38 | /     modifier whenActive() {
+39 | |         require(status == Status.Active, "Contract is not active");
+40 | |         _;
+41 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+38 ~     modifier whenActive() {
+39 +         _whenActive();
+40 +         _;
+41 +     }
+42 + 
+43 +     function _whenActive() internal {
+44 +         require(status == Status.Active, "Contract is not active");
+45 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+
+
+=== FINAL VERIFICATION ===
+OK

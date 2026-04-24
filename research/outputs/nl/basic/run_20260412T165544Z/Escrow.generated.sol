@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import {Ownable} from "openzeppelin/access/Ownable.sol";
+import {ReentrancyGuard} from "openzeppelin/security/ReentrancyGuard.sol";
+
+contract Escrow is Ownable, ReentrancyGuard {
+    enum EscrowStatus {
+        Initialized,
+        Deposited,
+        Released,
+        Refunded
+    }
+
+    address public buyer;
+    address public seller;
+    uint256 public deadline;
+    EscrowStatus public status;
+    uint256 public balance;
+
+    event Setup(address indexed buyer, address indexed seller, uint256 deadline);
+    event Deposited(address indexed buyer, uint256 amount);
+    event Released(address indexed buyer, address indexed seller, uint256 amount);
+    event Refunded(address indexed buyer, uint256 amount);
+
+    constructor() Ownable() {
+        status = EscrowStatus.Initialized;
+    }
+
+    modifier onlyBuyer() {
+        require(msg.sender == buyer, "Only buyer can call");
+        _;
+    }
+
+    function setup() public {
+        require(status == EscrowStatus.Initialized, "Already setup");
+        buyer = msg.sender;
+        seller = address(0);
+        deadline = block.timestamp + 7 days;
+        balance = 0;
+        status = EscrowStatus.Initialized;
+        emit Setup(buyer, seller, deadline);
+    }
+
+    function deposit() external payable onlyBuyer nonReentrant {
+        require(status == EscrowStatus.Initialized, "Deposit not allowed");
+        require(block.timestamp <= deadline, "Deadline passed");
+        require(msg.value > 0, "Must deposit positive amount");
+
+        balance += msg.value;
+        status = EscrowStatus.Deposited;
+
+        emit Deposited(msg.sender, msg.value);
+    }
+
+    function release() external onlyBuyer nonReentrant {
+        require(status == EscrowStatus.Deposited, "Release not allowed");
+        uint256 amount = balance;
+        require(amount > 0, "No balance to release");
+        status = EscrowStatus.Released;
+        balance = 0;
+
+        (bool sent, ) = seller.call{value: amount}("");
+        require(sent, "ETH transfer failed");
+
+        emit Released(msg.sender, seller, amount);
+    }
+
+    function refund() external onlyBuyer nonReentrant {
+        require(status == EscrowStatus.Deposited, "Refund not allowed");
+        require(block.timestamp > deadline, "Deadline not passed");
+        uint256 amount = balance;
+        require(amount > 0, "No balance to refund");
+        status = EscrowStatus.Refunded;
+        balance = 0;
+
+        (bool sent, ) = buyer.call{value: amount}("");
+        require(sent, "ETH transfer failed");
+
+        emit Refunded(msg.sender, amount);
+    }
+}

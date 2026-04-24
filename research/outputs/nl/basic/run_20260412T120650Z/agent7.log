@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "failure_classes": [
+    "Security Failure"
+  ],
+  "details": {
+    "slither_checks": [
+      "timestamp",
+      "uninitialized-state"
+    ],
+    "slither_filtered": 5
+  }
+}

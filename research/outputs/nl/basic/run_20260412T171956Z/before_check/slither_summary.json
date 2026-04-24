@@ -1,0 +1,14 @@
+{
+  "compile_success": true,
+  "solc_used": "0.8.24",
+  "slither_total": 8,
+  "slither_filtered": 5,
+  "slither_checks": [
+    "low-level-calls",
+    "missing-zero-check",
+    "timestamp"
+  ],
+  "workspace": "/home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T171956Z/before_check/build_workspace",
+  "analyzed_file": "/home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T171956Z/Escrow.enforced.sol",
+  "contract_name": "Escrow"
+}

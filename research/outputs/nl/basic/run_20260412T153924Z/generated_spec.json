@@ -1,0 +1,87 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "Escrow",
+    "kind": "escrow",
+    "asset": "ETH"
+  },
+  "roles": [
+    "buyer",
+    "seller"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "name": "seller",
+        "type": "address"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      },
+      {
+        "name": "status",
+        "type": "EscrowStatus"
+      },
+      {
+        "name": "balance",
+        "type": "uint256"
+      }
+    ],
+    "enums": [
+      {
+        "name": "EscrowStatus",
+        "values": [
+          "Pending",
+          "Released",
+          "Refunded"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "setup",
+      "access": "public",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "deposit",
+      "access": "buyer",
+      "payable": true,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "release",
+      "access": "buyer",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "refund",
+      "access": "buyer",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "status == 'Pending' implies balance >= 0",
+    "status == 'Released' implies balance == 0",
+    "status == 'Refunded' implies balance == 0",
+    "only buyer can call deposit, release, and refund",
+    "setup can only be called once before any deposit"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

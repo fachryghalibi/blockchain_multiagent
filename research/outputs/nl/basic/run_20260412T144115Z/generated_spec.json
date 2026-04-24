@@ -1,0 +1,71 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "MarketplaceNFT",
+    "kind": "marketplace",
+    "asset": "NFT"
+  },
+  "roles": [
+    "seller",
+    "buyer",
+    "owner"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "feePercent",
+        "type": "uint256"
+      },
+      {
+        "name": "owner",
+        "type": "address"
+      }
+    ],
+    "enums": [
+      {
+        "name": "ListingStatus",
+        "values": [
+          "Listed",
+          "Sold",
+          "Cancelled"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "listNFT",
+      "access": "seller",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "cancelListing",
+      "access": "seller",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "buy",
+      "access": "buyer",
+      "payable": true,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "ListingStatus controls the state of each NFT listing",
+    "Only seller can list or cancel their NFT if not sold",
+    "Buyer can only buy NFTs with status Listed",
+    "On buy, ETH minus 2.5% fee is sent to seller",
+    "2.5% fee is sent to contract owner",
+    "NFT ownership transfers to buyer on purchase",
+    "Each status change emits an event"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

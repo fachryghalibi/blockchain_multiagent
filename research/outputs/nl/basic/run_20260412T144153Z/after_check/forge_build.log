@@ -1,0 +1,49 @@
+Compiling 3 files with Solc 0.8.24
+Solc 0.8.24 finished in 63.08ms
+Compiler run successful!
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Voting.sol:30:5
+   |
+30 | /     modifier onlyAdmin() {
+31 | |         require(owner() == msg.sender, "Only admin");
+32 | |         _;
+33 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+30 ~     modifier onlyAdmin() {
+31 +         _onlyAdmin();
+32 +         _;
+33 +     }
+34 + 
+35 +     function _onlyAdmin() internal {
+36 +         require(owner() == msg.sender, "Only admin");
+37 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Voting.sol:35:5
+   |
+35 | /     modifier onlyVoter() {
+36 | |         require(voters[msg.sender], "Only voter");
+37 | |         _;
+38 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+35 ~     modifier onlyVoter() {
+36 +         _onlyVoter();
+37 +         _;
+38 +     }
+39 + 
+40 +     function _onlyVoter() internal {
+41 +         require(voters[msg.sender], "Only voter");
+42 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+

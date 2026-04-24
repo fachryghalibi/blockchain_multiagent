@@ -1,0 +1,200 @@
+=== TEMPLATE CHECK ===
+Compiling 4 files with Solc 0.8.24
+Solc 0.8.24 finished in 102.47ms
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> src/Subscription.sol:104:9:
+    |
+104 |         uint256 merchantAmount = msg.value - feeAmount;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> src/Subscription.sol:133:9:
+    |
+133 |         uint256 merchantAmount = msg.value - feeAmount;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Subscription.sol:43:5
+   |
+43 | /     modifier onlyMerchant() {
+44 | |         require(merchants[msg.sender], "Not a merchant");
+45 | |         _;
+46 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+43 ~     modifier onlyMerchant() {
+44 +         _onlyMerchant();
+45 +         _;
+46 +     }
+47 + 
+48 +     function _onlyMerchant() internal {
+49 +         require(merchants[msg.sender], "Not a merchant");
+50 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Subscription.sol:48:5
+   |
+48 | /     modifier onlySubscriber() {
+49 | |         require(subscriptions[msg.sender].status == Status.Active || subscriptions[msg.sender].status == Status.Inactive || subscr...
+50 | |         _;
+51 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+48 ~     modifier onlySubscriber() {
+49 +         _onlySubscriber();
+50 +         _;
+51 +     }
+52 + 
+53 +     function _onlySubscriber() internal {
+54 +         require(subscriptions[msg.sender].status == Status.Active || subscriptions[msg.sender].status == Status.Inactive || subscriptions[msg.sender].status == Status.Expired, "Not a subscriber");
+55 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+
+
+=== TEMPLATE VERIFICATION ===
+OK
+
+=== EXECUTED CHECK 1 ===
+Compiling 4 files with Solc 0.8.24
+Solc 0.8.24 finished in 102.56ms
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> src/Subscription.sol:104:9:
+    |
+104 |         uint256 merchantAmount = msg.value - feeAmount;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> src/Subscription.sol:127:9:
+    |
+127 |         uint256 merchantAmount = msg.value - feeAmount;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Subscription.sol:43:5
+   |
+43 | /     modifier onlyMerchant() {
+44 | |         require(merchants[msg.sender], "Not a merchant");
+45 | |         _;
+46 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+43 ~     modifier onlyMerchant() {
+44 +         _onlyMerchant();
+45 +         _;
+46 +     }
+47 + 
+48 +     function _onlyMerchant() internal {
+49 +         require(merchants[msg.sender], "Not a merchant");
+50 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Subscription.sol:48:5
+   |
+48 | /     modifier onlySubscriber() {
+49 | |         require(subscriptions[msg.sender].status == Status.Active || subscriptions[msg.sender].status == Status.Inactive || subscr...
+50 | |         _;
+51 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+48 ~     modifier onlySubscriber() {
+49 +         _onlySubscriber();
+50 +         _;
+51 +     }
+52 + 
+53 +     function _onlySubscriber() internal {
+54 +         require(subscriptions[msg.sender].status == Status.Active || subscriptions[msg.sender].status == Status.Inactive || subscriptions[msg.sender].status == Status.Expired, "Not a subscriber");
+55 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+
+
+=== EXECUTED VERIFICATION 1 ===
+OK
+
+=== FINAL CHECK ===
+Compiling 4 files with Solc 0.8.24
+Solc 0.8.24 finished in 100.15ms
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> src/Subscription.sol:104:9:
+    |
+104 |         uint256 merchantAmount = msg.value - feeAmount;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> src/Subscription.sol:127:9:
+    |
+127 |         uint256 merchantAmount = msg.value - feeAmount;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Subscription.sol:43:5
+   |
+43 | /     modifier onlyMerchant() {
+44 | |         require(merchants[msg.sender], "Not a merchant");
+45 | |         _;
+46 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+43 ~     modifier onlyMerchant() {
+44 +         _onlyMerchant();
+45 +         _;
+46 +     }
+47 + 
+48 +     function _onlyMerchant() internal {
+49 +         require(merchants[msg.sender], "Not a merchant");
+50 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Subscription.sol:48:5
+   |
+48 | /     modifier onlySubscriber() {
+49 | |         require(subscriptions[msg.sender].status == Status.Active || subscriptions[msg.sender].status == Status.Inactive || subscr...
+50 | |         _;
+51 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+48 ~     modifier onlySubscriber() {
+49 +         _onlySubscriber();
+50 +         _;
+51 +     }
+52 + 
+53 +     function _onlySubscriber() internal {
+54 +         require(subscriptions[msg.sender].status == Status.Active || subscriptions[msg.sender].status == Status.Inactive || subscriptions[msg.sender].status == Status.Expired, "Not a subscriber");
+55 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+
+
+=== FINAL VERIFICATION ===
+OK

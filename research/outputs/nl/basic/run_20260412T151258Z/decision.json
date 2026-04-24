@@ -1,0 +1,56 @@
+{
+  "status": "FAIL",
+  "strategy": "patch_security",
+  "priority": "high",
+  "repair_mode": "strict_guided_patch",
+  "targets": [
+    {
+      "type": "reentrancy-eth",
+      "severity": "high",
+      "repair_strategy": "Harden payout functions by applying checks-effects-interactions pattern and nonReentrant modifier. Update all state variables before making any external ETH transfer calls. Replace any .send() or .transfer() calls with (bool success,) = payable(recipient).call{value: amount}(\"\"); require(success, \"Transfer failed\");",
+      "exact_patch_goal": "Ensure all ETH transfers use the explicit call pattern with success check, state updates precede transfers, and functions performing transfers are marked nonReentrant.",
+      "location_hint": [
+        "release",
+        "refund"
+      ],
+      "must_change": true,
+      "accept_if_unavoidable": false,
+      "forbidden_patterns": [
+        ".send(",
+        ".transfer(",
+        "assembly {"
+      ],
+      "preferred_patterns": [
+        "nonReentrant",
+        "checks-effects-interactions",
+        "(bool success,) = payable(recipient).call{value: amount}(\"\")",
+        "require(success, \"Transfer failed\")"
+      ],
+      "reason": "Reentrancy vulnerabilities in ETH transfer functions are critical and must be fixed using the modern CEI pattern with nonReentrant and explicit success checks."
+    }
+  ],
+  "global_constraints": [
+    "Preserve contract name, public interface, and state variables unless absolutely necessary",
+    "Maintain Foundry and OpenZeppelin compatibility",
+    "Do not introduce relative imports",
+    "Do not remove required escrow functions",
+    "Use minimal safe changes; avoid full rewrite",
+    "Keep the contract compilable"
+  ],
+  "instructions": [
+    "Identify all functions that perform ETH transfers such as release and refund.",
+    "Add the nonReentrant modifier from OpenZeppelin's ReentrancyGuard to these functions if not already present.",
+    "Refactor the functions to update all relevant state variables before making any external calls.",
+    "Replace any usage of .send() or .transfer() with the pattern: (bool success,) = payable(recipient).call{value: amount}(\"\"); require(success, \"Transfer failed\");",
+    "Ensure no inline assembly is introduced during the fix.",
+    "Test the contract to confirm that the fixes do not break existing functionality or interface."
+  ],
+  "expected_outcome": [
+    "All ETH transfers are safe from reentrancy by following checks-effects-interactions pattern.",
+    "Functions performing ETH transfers are protected by nonReentrant modifier.",
+    "No forbidden patterns like .send(), .transfer(), or assembly remain in the code.",
+    "Contract remains compatible with Foundry and OpenZeppelin and compiles successfully.",
+    "Security failure due to reentrancy is resolved."
+  ],
+  "reason": "The contract currently has a critical reentrancy vulnerability related to ETH transfers. Applying the CEI pattern with nonReentrant and explicit call success checks is necessary to secure the payout flows without altering the contract's interface or state variables."
+}

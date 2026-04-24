@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "code_hash": "d57ebe785e32ad3c3cf14da283a12b8e9df8b76574636e9724e1cffd64478103",
+  "compile_success": true,
+  "slither_filtered": 8,
+  "slither_checks": [
+    "naming-convention",
+    "reentrancy-unlimited-gas",
+    "timestamp"
+  ],
+  "failure_classes": [
+    "Security Failure"
+  ],
+  "security_summary": {
+    "locked_ether": false,
+    "timestamp": true
+  }
+}

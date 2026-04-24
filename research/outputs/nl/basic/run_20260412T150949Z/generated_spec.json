@@ -1,0 +1,86 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "TimelockWallet",
+    "kind": "timelock",
+    "asset": "ETH"
+  },
+  "roles": [
+    "owner",
+    "beneficiary"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "name": "beneficiary",
+        "type": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256"
+      },
+      {
+        "name": "unlockTime",
+        "type": "uint256"
+      },
+      {
+        "name": "revocable",
+        "type": "bool"
+      },
+      {
+        "name": "status",
+        "type": "Status"
+      }
+    ],
+    "enums": [
+      {
+        "name": "Status",
+        "values": [
+          "Locked",
+          "Unlocked",
+          "Withdrawn",
+          "Cancelled"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "createTimelock",
+      "access": "owner",
+      "payable": true,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "withdraw",
+      "access": "beneficiary",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "cancel",
+      "access": "owner",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "amount > 0",
+    "status in [Locked, Unlocked, Withdrawn, Cancelled]",
+    "if status == Locked then current_time < unlockTime",
+    "if status == Unlocked then current_time >= unlockTime",
+    "withdraw allowed only if status == Unlocked",
+    "cancel allowed only if revocable == true and status == Locked"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

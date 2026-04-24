@@ -1,0 +1,12 @@
+{
+  "compile_success": true,
+  "solc_used": "0.8.24",
+  "slither_total": 4,
+  "slither_filtered": 1,
+  "slither_checks": [
+    "low-level-calls"
+  ],
+  "workspace": "/home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T183127Z/before_check/build_workspace",
+  "analyzed_file": "/home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T183127Z/DonationVault.enforced.sol",
+  "contract_name": "DonationVault"
+}

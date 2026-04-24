@@ -1,0 +1,48 @@
+Compiling 4 files with Solc 0.8.24
+Solc 0.8.24 finished in 4.03ms
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+Error: Compiler run failed:
+Error (9456): Overriding modifier is missing "override" specifier.
+  --> src/TimelockWallet.sol:25:5:
+   |
+25 |     modifier onlyOwner() {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+Note: Overridden modifier is here:
+  --> lib/openzeppelin-contracts/contracts/access/Ownable.sol:48:5:
+   |
+48 |     modifier onlyOwner() {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Error (4334): Trying to override non-virtual modifier. Did you forget to add "virtual"?
+  --> lib/openzeppelin-contracts/contracts/access/Ownable.sol:48:5:
+   |
+48 |     modifier onlyOwner() {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+Note: Overriding modifier is here:
+  --> src/TimelockWallet.sol:25:5:
+   |
+25 |     modifier onlyOwner() {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Error (9456): Overriding public state variable is missing "override" specifier.
+  --> src/TimelockWallet.sol:14:5:
+   |
+14 |     address public owner;
+   |     ^^^^^^^^^^^^^^^^^^^^
+Note: Overridden public state variable is here:
+  --> lib/openzeppelin-contracts/contracts/access/Ownable.sol:56:5:
+   |
+56 |     function owner() public view virtual returns (address) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Error (5225): Public state variables can only override functions with external visibility.
+  --> src/TimelockWallet.sol:14:5:
+   |
+14 |     address public owner;
+   |     ^^^^^^^^^^^^^^^^^^^^
+Note: Overridden function is here:
+  --> lib/openzeppelin-contracts/contracts/access/Ownable.sol:56:5:
+   |
+56 |     function owner() public view virtual returns (address) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).

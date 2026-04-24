@@ -1,0 +1,11 @@
+Compiling 4 files with Solc 0.8.24
+Solc 0.8.24 finished in 53.65ms
+Compiler run successful with warnings:
+Warning (5740): Unreachable code.
+  --> lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol:58:9:
+   |
+58 |         _nonReentrantAfter();
+   |         ^^^^^^^^^^^^^^^^^^^^
+
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+

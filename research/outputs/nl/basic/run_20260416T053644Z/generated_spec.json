@@ -1,0 +1,79 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "EscrowSafe",
+    "kind": "Ethereum",
+    "asset": "ETH"
+  },
+  "roles": [
+    "Buyer",
+    "Seller"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "buyer",
+        "type": "address payable"
+      },
+      {
+        "name": "seller",
+        "type": "address payable"
+      },
+      {
+        "name": "amount",
+        "type": "uint256"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      },
+      {
+        "name": "state",
+        "type": "State"
+      }
+    ],
+    "enums": [
+      {
+        "name": "State",
+        "values": [
+          "AWAITING_PAYMENT",
+          "AWAITING_DELIVERY",
+          "COMPLETE",
+          "REFUNDED"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "deposit",
+      "access": "Buyer",
+      "payable": true,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "releaseFunds",
+      "access": "Buyer",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "refund",
+      "access": "Buyer",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "state != State.COMPLETE || address(this).balance == 0",
+    "state != State.REFUNDED || address(this).balance == 0",
+    "block.timestamp <= deadline || state != State.AWAITING_DELIVERY"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

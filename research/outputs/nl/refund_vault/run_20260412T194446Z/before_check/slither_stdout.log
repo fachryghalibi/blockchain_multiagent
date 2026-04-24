@@ -1,0 +1,26 @@
+'forge clean' running (wd: /home/fachry/llm-dsl-research/research/outputs/nl/refund_vault/run_20260412T194446Z/before_check/build_workspace)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /home/fachry/llm-dsl-research/research/outputs/nl/refund_vault/run_20260412T194446Z/before_check/build_workspace)
+
+Detector: pragma
+2 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)
+	- Version constraint ^0.8.24 is used by:
+		-^0.8.24 (src/Vault.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in Vault.withdraw(uint256) (src/Vault.sol#18-24):
+	- (success,None) = msg.sender.call{value: amount}() (src/Vault.sol#21)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+. analyzed (2 contracts with 101 detectors), 3 result(s) found

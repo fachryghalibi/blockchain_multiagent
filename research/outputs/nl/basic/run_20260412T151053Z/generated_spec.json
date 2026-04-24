@@ -1,0 +1,85 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "Subscription",
+    "kind": "subscription",
+    "asset": "ETH"
+  },
+  "roles": [
+    "owner",
+    "merchant",
+    "subscriber"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "platformFee",
+        "type": "uint256"
+      },
+      {
+        "name": "packages",
+        "type": "mapping(uint256 => Package)"
+      },
+      {
+        "name": "subscriptions",
+        "type": "mapping(address => Subscription)"
+      }
+    ],
+    "enums": [
+      {
+        "name": "Status",
+        "values": [
+          "Inactive",
+          "Active",
+          "Expired",
+          "Cancelled"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "createPackage",
+      "access": "merchant",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "subscribe",
+      "access": "subscriber",
+      "payable": true,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "renew",
+      "access": "subscriber",
+      "payable": true,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "deactivatePackage",
+      "access": "merchant",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "setPlatformFee",
+      "access": "owner",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "Subscription status changes must emit events",
+    "subscribe and renew functions must be protected against reentrancy"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

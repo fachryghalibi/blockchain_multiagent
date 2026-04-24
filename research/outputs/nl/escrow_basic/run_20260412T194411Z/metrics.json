@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "code_hash": "d73b6a378940c45250be47b01ea99f6964254428b8128c0befb6fbf51540532c",
+  "compile_success": true,
+  "slither_filtered": 3,
+  "slither_checks": [
+    "low-level-calls",
+    "timestamp"
+  ],
+  "failure_classes": [],
+  "security_summary": {
+    "locked_ether": false,
+    "timestamp": true
+  }
+}

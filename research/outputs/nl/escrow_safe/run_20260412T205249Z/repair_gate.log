@@ -1,0 +1,4 @@
+{
+  "run_repair": true,
+  "reason": "repair needed: failure_classes=['Security Failure'], unresolved=[], real_checks=['reentrancy-benign', 'reentrancy-events']"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "failure_classes": [
+    "Security Failure"
+  ],
+  "details": {
+    "slither_checks": [
+      "missing-zero-check"
+    ],
+    "slither_filtered": 1
+  },
+  "accepted_with_guards": [
+    "incorrect-equality",
+    "low-level-calls",
+    "timestamp"
+  ]
+}

@@ -1,0 +1,26 @@
+Compiling 4 files with Solc 0.8.24
+Solc 0.8.24 finished in 4.25ms
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+Error: Compiler run failed:
+Error (9456): Overriding modifier is missing "override" specifier.
+  --> src/MultiSigWallet.sol:33:5:
+   |
+33 |     modifier onlyOwner() {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+Note: Overridden modifier is here:
+  --> lib/openzeppelin-contracts/contracts/access/Ownable.sol:48:5:
+   |
+48 |     modifier onlyOwner() {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Error (4334): Trying to override non-virtual modifier. Did you forget to add "virtual"?
+  --> lib/openzeppelin-contracts/contracts/access/Ownable.sol:48:5:
+   |
+48 |     modifier onlyOwner() {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+Note: Overriding modifier is here:
+  --> src/MultiSigWallet.sol:33:5:
+   |
+33 |     modifier onlyOwner() {
+   |     ^ (Relevant source part starts here and spans across multiple lines).

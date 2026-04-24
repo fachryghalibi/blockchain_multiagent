@@ -1,0 +1,43 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "Vault",
+    "kind": "contract",
+    "asset": "ETH"
+  },
+  "roles": [
+    "User"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "balances",
+        "type": "mapping(address => uint256)"
+      }
+    ],
+    "enums": []
+  },
+  "functions": [
+    {
+      "name": "deposit",
+      "access": "public",
+      "payable": true,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "withdraw",
+      "access": "public",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "balances[address] >= 0"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": false
+  }
+}

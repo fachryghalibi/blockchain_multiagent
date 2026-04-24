@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "failure_classes": [
+    "Security Failure"
+  ],
+  "details": {
+    "slither_checks": [
+      "uninitialized-state",
+      "low-level-calls"
+    ],
+    "slither_filtered": 2,
+    "note": "Non-acceptable or unresolved conditional findings detected."
+  },
+  "conditionally_acceptable": [
+    "low-level-calls",
+    "timestamp"
+  ],
+  "semantically_safe": [
+    "timestamp"
+  ],
+  "unresolved_conditionals": [
+    "low-level-calls"
+  ]
+}

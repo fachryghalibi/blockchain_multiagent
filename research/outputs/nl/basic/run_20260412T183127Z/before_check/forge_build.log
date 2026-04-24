@@ -1,0 +1,27 @@
+Compiling 4 files with Solc 0.8.24
+Solc 0.8.24 finished in 57.33ms
+Compiler run successful!
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/DonationVault.sol:19:5
+   |
+19 | /     modifier onlyBeneficiary() {
+20 | |         require(beneficiarySet && msg.sender == beneficiary, "Caller is not beneficiary");
+21 | |         _;
+22 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+19 ~     modifier onlyBeneficiary() {
+20 +         _onlyBeneficiary();
+21 +         _;
+22 +     }
+23 + 
+24 +     function _onlyBeneficiary() internal {
+25 +         require(beneficiarySet && msg.sender == beneficiary, "Caller is not beneficiary");
+26 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+

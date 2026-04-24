@@ -1,0 +1,90 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "EscrowSafe",
+    "kind": "Ethereum",
+    "asset": "ETH"
+  },
+  "roles": [
+    "buyer",
+    "seller"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "name": "seller",
+        "type": "address"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      },
+      {
+        "name": "state",
+        "type": "EscrowState"
+      }
+    ],
+    "enums": [
+      {
+        "name": "EscrowState",
+        "values": [
+          "AWAITING_PAYMENT",
+          "AWAITING_DELIVERY",
+          "COMPLETE",
+          "REFUNDED"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "constructor",
+      "access": "public",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "deposit",
+      "access": "external",
+      "payable": true,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "release",
+      "access": "external",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "refund",
+      "access": "external",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "buyer != address(0)",
+    "seller != address(0)",
+    "state == EscrowState.AWAITING_PAYMENT || state == EscrowState.AWAITING_DELIVERY || state == EscrowState.COMPLETE || state == EscrowState.REFUNDED",
+    "deposit can only be called by buyer before deadline and when state is AWAITING_PAYMENT",
+    "release can only be called by buyer when state is AWAITING_DELIVERY",
+    "refund can only be called by buyer after deadline when state is AWAITING_DELIVERY",
+    "state must be updated before any ETH transfer",
+    "ETH transfers use (bool success,) = payable(recipient).call{value: amount}(\"\") and require(success)",
+    "nonReentrant modifier applied to deposit, release, refund",
+    "checks-effects-interactions pattern strictly followed",
+    "block.timestamp only used for deadline comparison"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": false
+  }
+}

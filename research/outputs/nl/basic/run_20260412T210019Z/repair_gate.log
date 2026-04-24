@@ -1,0 +1,4 @@
+{
+  "run_repair": true,
+  "reason": "repair needed: failure_classes=['Security Failure'], unresolved=['low-level-calls'], real_checks=['missing-zero-check', 'low-level-calls']"
+}

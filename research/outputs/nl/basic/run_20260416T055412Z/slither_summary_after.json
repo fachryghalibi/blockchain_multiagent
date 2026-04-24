@@ -1,0 +1,14 @@
+{
+  "compile_success": true,
+  "solc_used": "0.8.24",
+  "slither_total": 9,
+  "slither_filtered": 5,
+  "slither_checks": [
+    "events-access",
+    "low-level-calls",
+    "timestamp"
+  ],
+  "workspace": "/home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260416T055412Z/after_check/build_workspace",
+  "analyzed_file": "/home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260416T055412Z/EscrowSafe.repaired.sol",
+  "contract_name": "EscrowSafe"
+}

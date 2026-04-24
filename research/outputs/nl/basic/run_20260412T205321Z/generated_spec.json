@@ -1,0 +1,87 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "EscrowSafe",
+    "kind": "Ethereum",
+    "asset": "ETH"
+  },
+  "roles": [
+    "buyer",
+    "seller"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "name": "seller",
+        "type": "address"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      },
+      {
+        "name": "state",
+        "type": "EscrowState"
+      }
+    ],
+    "enums": [
+      {
+        "name": "EscrowState",
+        "values": [
+          "AWAITING_PAYMENT",
+          "AWAITING_RELEASE",
+          "COMPLETE",
+          "REFUNDED"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "constructor",
+      "access": "public",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "deposit",
+      "access": "external",
+      "payable": true,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "release",
+      "access": "external",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "refund",
+      "access": "external",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "buyer != address(0)",
+    "seller != address(0)",
+    "state in [AWAITING_PAYMENT, AWAITING_RELEASE, COMPLETE, REFUNDED]",
+    "deposit allowed only before deadline and when state is AWAITING_PAYMENT",
+    "release allowed only by buyer when state is AWAITING_RELEASE",
+    "refund allowed only by buyer after deadline when state is AWAITING_RELEASE",
+    "state updated before any ETH transfer",
+    "ETH transfers use (bool success,) = payable(recipient).call{value: amount}(\"\") and require(success)"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "mode": "template_only",
+  "targets": [
+    "reentrancy-unlimited-gas",
+    "missing-zero-check",
+    "uninitialized-state",
+    "timestamp"
+  ],
+  "remaining_target_issues": [],
+  "last_error": null
+}

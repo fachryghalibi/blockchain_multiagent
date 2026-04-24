@@ -1,0 +1,27 @@
+Compiling 2 files with Solc 0.8.24
+Solc 0.8.24 finished in 57.25ms
+Compiler run successful!
+Warning: This is a nightly build of Foundry. It is recommended to use the latest stable version. To mute this warning set `FOUNDRY_DISABLE_NIGHTLY_WARNING` in your environment. 
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/Escrow.sol:26:5
+   |
+26 | /     modifier onlyBuyer() {
+27 | |         require(msg.sender == buyer, "Only buyer");
+28 | |         _;
+29 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+26 ~     modifier onlyBuyer() {
+27 +         _onlyBuyer();
+28 +         _;
+29 +     }
+30 + 
+31 +     function _onlyBuyer() internal {
+32 +         require(msg.sender == buyer, "Only buyer");
+33 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+

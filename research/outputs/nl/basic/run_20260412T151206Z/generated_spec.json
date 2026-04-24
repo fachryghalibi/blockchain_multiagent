@@ -1,0 +1,83 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "MultiSigWallet",
+    "kind": "wallet",
+    "asset": "ETH"
+  },
+  "roles": [
+    "owner"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "owners",
+        "type": "address[]"
+      },
+      {
+        "name": "minApprovals",
+        "type": "uint256"
+      },
+      {
+        "name": "proposals",
+        "type": "mapping(uint256 => Proposal)"
+      },
+      {
+        "name": "proposalCount",
+        "type": "uint256"
+      }
+    ],
+    "enums": [
+      {
+        "name": "Status",
+        "values": [
+          "Pending",
+          "Approved",
+          "Executed",
+          "Cancelled"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "createProposal",
+      "access": "owner",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "approveProposal",
+      "access": "owner",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "executeTransaction",
+      "access": "owner",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "cancelProposal",
+      "access": "owner",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "No owner can approve the same proposal more than once",
+    "Transaction can only be executed if approvals >= minApprovals",
+    "Proposal status must be Pending or Approved before execution",
+    "Proposal can be cancelled only if not executed",
+    "Status changes must emit events"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

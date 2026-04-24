@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "failure_classes": [
+    "Security Failure"
+  ],
+  "details": {
+    "slither_checks": [
+      "low-level-calls",
+      "naming-convention",
+      "timestamp"
+    ],
+    "slither_filtered": 8
+  }
+}

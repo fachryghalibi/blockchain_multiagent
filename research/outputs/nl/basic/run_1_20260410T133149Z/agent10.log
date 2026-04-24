@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "code_hash": "3e2302d0ffbdb7a9d2f31f7f7a4ed0481d42d4ffa685c19c8636a253f08f5fc2",
+  "compile_success": true,
+  "slither_filtered": 2,
+  "slither_checks": [
+    "locked-ether",
+    "timestamp"
+  ],
+  "failure_classes": [
+    "Security Failure"
+  ],
+  "security_summary": {
+    "locked_ether": true,
+    "timestamp": true
+  }
+}

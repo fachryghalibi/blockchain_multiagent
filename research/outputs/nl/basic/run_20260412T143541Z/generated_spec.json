@@ -1,0 +1,94 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "Erc20Token",
+    "kind": "ERC20",
+    "asset": "ETH"
+  },
+  "roles": [
+    "owner",
+    "minter"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "status",
+        "type": "Status"
+      },
+      {
+        "name": "balances",
+        "type": "mapping(address => uint256)"
+      },
+      {
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "name": "minters",
+        "type": "mapping(address => bool)"
+      }
+    ],
+    "enums": [
+      {
+        "name": "Status",
+        "values": [
+          "Active",
+          "Paused"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "assignMinter",
+      "access": "owner",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "mint",
+      "access": "minter",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "burn",
+      "access": "holder",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "transfer",
+      "access": "holder",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "pause",
+      "access": "owner",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "unpause",
+      "access": "owner",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "contract status must be either Active or Paused",
+    "mint and burn functions must be protected against reentrancy",
+    "when status is Paused, no transfers, mint or burn allowed"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

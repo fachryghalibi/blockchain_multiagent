@@ -1,0 +1,54 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "TokenVault",
+    "kind": "contract",
+    "asset": "ERC20"
+  },
+  "roles": [
+    "owner"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "name": "totalDeposited",
+        "type": "uint256"
+      }
+    ],
+    "enums": []
+  },
+  "functions": [
+    {
+      "name": "deposit",
+      "access": "owner",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "withdraw",
+      "access": "owner",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "getBalance",
+      "access": "public",
+      "payable": false,
+      "transfers": false,
+      "state_changes": false
+    }
+  ],
+  "invariants": [
+    "totalDeposited == token.balanceOf(address(this))"
+  ],
+  "security": {
+    "reentrancy_required": false,
+    "events_required_for_state_change": true
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "DonationVault",
+    "kind": "vault",
+    "asset": "ETH"
+  },
+  "roles": [
+    "owner",
+    "beneficiary",
+    "donor"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "name": "beneficiary",
+        "type": "address"
+      },
+      {
+        "name": "beneficiarySet",
+        "type": "bool"
+      }
+    ],
+    "enums": []
+  },
+  "functions": [
+    {
+      "name": "setBeneficiary",
+      "access": "owner",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "donate",
+      "access": "donor",
+      "payable": true,
+      "transfers": false,
+      "state_changes": false
+    },
+    {
+      "name": "withdraw",
+      "access": "beneficiary",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "owner != 0x0",
+    "beneficiary != 0x0",
+    "beneficiarySet == true",
+    "no funds remain locked in contract after withdraw"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

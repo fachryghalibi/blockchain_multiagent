@@ -1,0 +1,45 @@
+'forge clean' running (wd: /home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260420T052151Z/after_check/build_workspace)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260420T052151Z/after_check/build_workspace)
+
+Detector: timestamp
+EscrowSafe.deposit(address,uint256) (src/EscrowSafe.sol#32-45) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(_deadline > block.timestamp,Deadline must be in future) (src/EscrowSafe.sol#36)
+EscrowSafe.releaseFunds() (src/EscrowSafe.sol#47-60) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp <= deadline,Deadline passed) (src/EscrowSafe.sol#49)
+EscrowSafe.refund() (src/EscrowSafe.sol#62-75) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp > deadline,Deadline not passed) (src/EscrowSafe.sol#64)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: pragma
+2 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)
+	- Version constraint ^0.8.24 is used by:
+		-^0.8.24 (src/EscrowSafe.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in EscrowSafe.releaseFunds() (src/EscrowSafe.sol#47-60):
+	- (success,None) = address(seller).call{value: payment}() (src/EscrowSafe.sol#56)
+Low level call in EscrowSafe.refund() (src/EscrowSafe.sol#62-75):
+	- (success,None) = address(buyer).call{value: refundAmount}() (src/EscrowSafe.sol#71)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: naming-convention
+Parameter EscrowSafe.deposit(address,uint256)._seller (src/EscrowSafe.sol#32) is not in mixedCase
+Parameter EscrowSafe.deposit(address,uint256)._deadline (src/EscrowSafe.sol#32) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+. analyzed (2 contracts with 101 detectors), 9 result(s) found

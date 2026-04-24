@@ -1,0 +1,48 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "Staking",
+    "kind": "staking",
+    "asset": "ETH"
+  },
+  "roles": [
+    "user"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "balances",
+        "type": "mapping(address => uint256)"
+      },
+      {
+        "name": "stakeTimestamps",
+        "type": "mapping(address => uint256)"
+      }
+    ],
+    "enums": []
+  },
+  "functions": [
+    {
+      "name": "stake",
+      "access": "public",
+      "payable": true,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "withdraw",
+      "access": "public",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "Users can only withdraw after a minimum staking time has passed",
+    "Balances must never be negative"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

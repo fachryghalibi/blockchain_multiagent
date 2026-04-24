@@ -1,0 +1,120 @@
+{
+  "spec_version": "0.1",
+  "contract": {
+    "name": "EscrowArbitrated",
+    "kind": "escrow",
+    "asset": "ETH"
+  },
+  "roles": [
+    "buyer",
+    "seller",
+    "arbitrator"
+  ],
+  "state": {
+    "variables": [
+      {
+        "name": "buyer",
+        "type": "address"
+      },
+      {
+        "name": "seller",
+        "type": "address"
+      },
+      {
+        "name": "arbitrator",
+        "type": "address"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256"
+      },
+      {
+        "name": "status",
+        "type": "Status"
+      },
+      {
+        "name": "initialized",
+        "type": "bool"
+      }
+    ],
+    "enums": [
+      {
+        "name": "Status",
+        "values": [
+          "pending",
+          "deposited",
+          "disputed",
+          "released",
+          "refunded"
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "initialize",
+      "access": "public",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "deposit",
+      "access": "buyer",
+      "payable": true,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "release",
+      "access": "buyer",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "dispute",
+      "access": "buyer",
+      "payable": false,
+      "transfers": false,
+      "state_changes": true
+    },
+    {
+      "name": "arbitrateRelease",
+      "access": "arbitrator",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "arbitrateRefund",
+      "access": "arbitrator",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    },
+    {
+      "name": "refund",
+      "access": "buyer",
+      "payable": false,
+      "transfers": true,
+      "state_changes": true
+    }
+  ],
+  "invariants": [
+    "buyer != 0x0",
+    "seller != 0x0",
+    "arbitrator != 0x0",
+    "initialized == true",
+    "status in [\"pending\", \"deposited\", \"disputed\", \"released\", \"refunded\"]",
+    "no funds locked after release or refund",
+    "deposit only before deadline",
+    "refund only after deadline if not released",
+    "only arbitrator can arbitrate",
+    "state changes emit events"
+  ],
+  "security": {
+    "reentrancy_required": true,
+    "events_required_for_state_change": true
+  }
+}

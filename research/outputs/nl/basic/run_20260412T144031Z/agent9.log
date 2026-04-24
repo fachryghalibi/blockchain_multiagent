@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "mode": "template_only",
+  "targets": [
+    "incorrect-equality",
+    "low-level-calls",
+    "missing-zero-check",
+    "uninitialized-state",
+    "timestamp"
+  ],
+  "remaining_target_issues": [],
+  "last_error": null
+}

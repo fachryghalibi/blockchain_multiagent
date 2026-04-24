@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "failure_classes": [],
+  "details": {
+    "slither_checks": [],
+    "slither_filtered": 0,
+    "note": "Only conditionally acceptable findings remain. These must be verified by later stages before being treated as safe."
+  },
+  "conditionally_acceptable": [
+    "low-level-calls",
+    "timestamp"
+  ]
+}

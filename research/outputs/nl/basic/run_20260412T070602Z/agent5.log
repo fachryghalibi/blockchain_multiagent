@@ -1,0 +1,25 @@
+{
+  "status": "FAIL",
+  "errors": [
+    {
+      "code": "E_CONTRACT_NAME_MISMATCH",
+      "path": "$.contract.name",
+      "message": "Contract name must match expected filename/name",
+      "details": {
+        "expected": "EscrowETH",
+        "actual": "Escrow"
+      }
+    },
+    {
+      "code": "E_OWNABLE_INIT_MISSING",
+      "path": "$.ownable",
+      "message": "Ownable must be initialized with Ownable(msg.sender)",
+      "details": {}
+    }
+  ],
+  "warnings": [],
+  "summary": {
+    "error_count": 2,
+    "warning_count": 0
+  }
+}

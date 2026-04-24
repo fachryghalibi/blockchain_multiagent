@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "mode": "hybrid_template_llm_v3",
+  "targets": [
+    "low-level-calls",
+    "naming-convention",
+    "timestamp",
+    "events-access"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "failure_classes": [
+    "Security Failure"
+  ],
+  "details": {
+    "slither_checks": [
+      "naming-convention",
+      "reentrancy-unlimited-gas",
+      "timestamp"
+    ],
+    "slither_filtered": 8
+  }
+}

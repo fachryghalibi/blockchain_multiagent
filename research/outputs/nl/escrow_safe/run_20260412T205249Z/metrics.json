@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "code_hash": "091f70dd41bf70d6f89e918c78b72f12e68336533e5cd4158bc1c01bcc578bc0",
+  "compile_success": true,
+  "slither_filtered": 3,
+  "slither_checks": [
+    "reentrancy-benign",
+    "reentrancy-events"
+  ],
+  "failure_classes": [
+    "Security Failure"
+  ],
+  "security_summary": {
+    "locked_ether": false,
+    "timestamp": false
+  }
+}

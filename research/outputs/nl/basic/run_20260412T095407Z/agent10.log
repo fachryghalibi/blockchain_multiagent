@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "code_hash": "9b70d7405a8a7c1f4fd3a0391bc3945c7126c957ed5252782a64d94fc166bf90",
+  "compile_success": true,
+  "slither_filtered": 5,
+  "slither_checks": [
+    "low-level-calls",
+    "naming-convention",
+    "timestamp"
+  ],
+  "failure_classes": [
+    "Security Failure"
+  ],
+  "security_summary": {
+    "locked_ether": false,
+    "timestamp": true
+  }
+}

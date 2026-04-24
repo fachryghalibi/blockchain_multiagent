@@ -1,0 +1,12 @@
+{
+  "compile_success": true,
+  "solc_used": "0.8.24",
+  "slither_total": 3,
+  "slither_filtered": 1,
+  "slither_checks": [
+    "erc20-interface"
+  ],
+  "workspace": "/home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T143641Z/after_check/build_workspace",
+  "analyzed_file": "/home/fachry/llm-dsl-research/research/outputs/nl/basic/run_20260412T143641Z/Erc20Token.repaired.sol",
+  "contract_name": "Erc20Token"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "failure_classes": [],
+  "details": {
+    "slither_checks": [],
+    "slither_filtered": 0,
+    "note": "All findings are acceptable with guards: ['incorrect-equality', 'low-level-calls', 'timestamp']"
+  },
+  "accepted_with_guards": [
+    "incorrect-equality",
+    "low-level-calls",
+    "timestamp"
+  ]
+}
