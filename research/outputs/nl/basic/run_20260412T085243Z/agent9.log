@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "mode": "llm_repair",
-  "targets": [
-    "low-level-calls",
-    "timestamp",
-    "uninitialized-state"
-  ]
-}

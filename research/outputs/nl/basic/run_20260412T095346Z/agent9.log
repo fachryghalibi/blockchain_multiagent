@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "mode": "hybrid_template_llm",
-  "targets": [
-    "low-level-calls",
-    "timestamp",
-    "uninitialized-state"
-  ]
-}

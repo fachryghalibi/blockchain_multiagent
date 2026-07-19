@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "mode": "llm_execute_v1",
-  "targets": [
-    "low-level-calls"
-  ],
-  "remaining_target_issues": [],
-  "last_error": null
-}
