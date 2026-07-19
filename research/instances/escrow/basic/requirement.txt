@@ -1,15 +1,5 @@
-Create an Ethereum smart contract for a secure escrow system.
-
-Requirements:
-- Contract name: EscrowSafe
-- Buyer deposits ETH
-- Buyer can release funds to seller
-- Buyer can refund after deadline
-- Use enum state
-- Use block.timestamp for deadline checks
-- All ETH transfers must:
-  - update state before transfer
-  - use (bool success,) = payable(...).call{value: amount}("")
-  - check require(success)
-- Apply nonReentrant to all transfer functions
-- Include events
+Create a payment splitter contract named PaymentSplitter that
+distributes received ETH among a fixed list of payees according to
+pre-configured shares. Each payee can withdraw their accumulated share
+at any time. The total shares must equal 100. The zero address must
+not be a valid payee. 

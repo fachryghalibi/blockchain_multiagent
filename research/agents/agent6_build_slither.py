@@ -13,7 +13,7 @@ SLITHER_EXCLUDE = {
     "solc-version",
     "constable-states",
     "immutable-states",
-    "naming-convention",   # FIX: style only, tidak relevan sebagai security failure
+    "naming-convention",   
 }
 
 def sh(cmd, cwd=None):
